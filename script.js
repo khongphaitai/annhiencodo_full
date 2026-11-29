@@ -189,9 +189,10 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', playing ? 'Tắt âm thanh thư giãn' : 'Bật âm thanh thư giãn');
     statusBtn.classList.toggle('on', playing);
-    statusText.textContent = mode === 'ambient' ? 'Đang phát: Ambient thư giãn · chạm để tắt'
-      : mode === 'music' ? 'Đang phát: Nhạc nền lặp · chạm để tắt'
-      : 'Âm thanh đang tắt — chạm loa để nghe thử';
+    const en = document.documentElement.lang === 'en';
+    statusText.textContent = mode === 'ambient' ? (en ? 'Playing: Relaxing ambient · tap to stop' : 'Đang phát: Ambient thư giãn · chạm để tắt')
+      : mode === 'music' ? (en ? 'Playing: Looping background music · tap to stop' : 'Đang phát: Nhạc nền lặp · chạm để tắt')
+      : (en ? 'Sound is off — tap the speaker to listen' : 'Âm thanh đang tắt — chạm loa để nghe thử');
     const labels = {
       ambient: ['● Đang phát ambient — chạm để tắt', '▶ Nghe thử ambient'],
       music: ['● Đang phát nhạc nền — chạm để tắt', '▶ Nghe thử nhạc nền'],
@@ -243,6 +244,8 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
       master.gain.linearRampToValueAtTime(volume, ctx.currentTime + 0.15);
     }
   });
+  window.__annhienStopAmbient = stopSound;
+  window.__annhienAmbientPlaying = function () { return mode !== 'off'; };
   updateUI();
 })();
 
@@ -417,12 +420,16 @@ const FAQ_ANSWERS = [
   { title: 'Tinh dầu được sử dụng như thế nào?', body: 'Nhỏ 3–5 giọt tinh dầu vào máy xông hoặc đèn khuếch tán có sẵn nước, hương thơm sẽ lan tỏa khắp không gian. Bạn cũng có thể nhỏ vài giọt lên đá khuếch tán, gỗ thơm hoặc vào nước lau nhà. Tránh bôi trực tiếp lên da khi chưa pha loãng và để xa tầm tay trẻ em.' },
   { title: 'Tôi có thể chọn sản phẩm để làm quà tặng không?', body: 'Hoàn toàn có thể. Bạn có thể tự chọn nến thơm, tinh dầu hoặc cao tràm để kết hợp thành hộp quà, hoặc chọn sẵn các combo quà tặng của An Nhiên Cố Đô — gồm cốc nến, hộp diêm thủ công, thiệp cảm ơn và hộp trang trí, phù hợp tặng người thân, thầy cô và bạn bè trong các dịp đặc biệt.' },
   { title: 'Máy xông là sản phẩm đi kèm hay phải mua ngoài?', body: 'Máy xông không đi kèm mặc định trong các combo nến thơm và tinh dầu, bạn có thể mua riêng để sử dụng cùng tinh dầu. Nếu chưa có máy xông, bạn vẫn có thể khuếch tán tinh dầu bằng đá thơm, gỗ khuếch tán hoặc đèn đốt nến.' },
-  { title: 'Nếu sản phẩm bị hư hỏng khi nhận hàng, tôi cần làm gì?', body: 'Bạn hãy quay video hoặc chụp ảnh lại tình trạng sản phẩm ngay khi mở hộp và liên hệ An Nhiên Cố Đô qua điện thoại 0374.113.186 hoặc email annhiencodo@gmail.com. Sản phẩm hư hỏng do vận chuyển sẽ được hỗ trợ đổi mới.' }
+  { title: 'Nếu sản phẩm bị hư hỏng khi nhận hàng, tôi cần làm gì?', body: 'Bạn hãy quay video hoặc chụp ảnh lại tình trạng sản phẩm ngay khi mở hộp và liên hệ An Nhiên Cố Đô qua điện thoại 0374.113.186 hoặc email annhiencodo@gmail.com. Sản phẩm hư hỏng do vận chuyển sẽ được hỗ trợ đổi mới.' },
+  { title: 'Làm sao để hút sáp nến dư?', body: 'Câu hỏi này dành cho đèn sưởi nến — sản phẩm sắp ra mắt của An Nhiên Cố Đô. Đèn sưởi làm sáp tan chảy từ trên xuống mà không cần đốt lửa; sau nhiều lần dùng, lớp sáp lỏng trên bề mặt sẽ nhạt hương dần. Khi sáp còn đang lỏng và ấm, bạn dùng ống xi-lanh loại 50–60ml hút phần sáp dư ra, rồi bơm vào thùng rác hoặc vào cốc chịu nhiệt để sáp nguội, đông lại rồi mới bỏ rác. Tuyệt đối không đổ sáp vào bồn rửa hay bồn cầu, vì sáp đông lại sẽ gây tắc đường ống. Hút bớt lớp sáp mặt cũng giúp hương thơm của lớp sáp mới bên dưới tỏa ra rõ hơn.' }
 ];
 const faqTitle = document.getElementById('faqAnswerTitle');
 const faqBody = document.getElementById('faqAnswerBody');
+let curFaq = 0;
 function showFaq(i) {
-  const a = FAQ_ANSWERS[i];
+  curFaq = i;
+  const A = (document.documentElement.lang === 'en' && typeof FAQ_ANSWERS_EN !== 'undefined') ? FAQ_ANSWERS_EN : FAQ_ANSWERS;
+  const a = A[i];
   if (!a) return;
   faqBody.classList.add('fading');
   setTimeout(() => {
@@ -440,3 +447,177 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ================================================================
+   FAQ — ENGLISH ANSWERS (used when the visitor switches to EN)
+   ================================================================ */
+const FAQ_ANSWERS_EN = [
+  { title: 'How do I choose the right scent?', body: 'Start from the space and the feeling you want to create: Lotus and Jasmine are gentle for the bedroom, Porcelain Flower and Cajeput help you unwind after a long day, Cinnamon and Clove feel warm and cosy in the living room, while Pomelo and Lemongrass are fresh for a work corner. If you are unsure, begin with the most loved scents — Porcelain Flower, Lotus and Cajeput — or pick a combo to try several scents at once.' },
+  { title: 'How long does a scented candle burn?', body: 'Burn time depends on the size of the candle and how you use it. For the 170 g and 240 g glass candles, burn about 1–2 hours at a time (2–3 hours for the 275 g ceramic candle) so the wax melts evenly and does not tunnel. Storing the candle properly and trimming the wick before each burn also helps it last longer and smell better.' },
+  { title: 'How do I use and store a scented candle?', body: 'Before each burn, trim the wick to about 0.5 cm and place the candle on a flat surface away from drafts. Burn until the top layer of wax has melted evenly, then snuff it out with the lid or a candle snuffer. When not in use, keep the lid on and store the candle somewhere cool and dry, away from direct sunlight, to protect the scent.' },
+  { title: 'How do I use the essential oils?', body: 'Add 3–5 drops to a diffuser or aroma lamp filled with water and the scent will spread through the room. You can also add a few drops to a diffuser stone, scented wood, or your floor-cleaning water. Avoid applying undiluted oil directly to the skin, and keep it out of children\u2019s reach.' },
+  { title: 'Can I choose products to make a gift?', body: 'Absolutely. You can mix scented candles, essential oils and cajeput balm into your own gift box, or choose one of An Nhiên Cố Đô\u2019s ready-made gift combos — with a candle, a handcrafted matchbox, a thank-you card and decorated packaging, perfect for family, teachers and friends on special occasions.' },
+  { title: 'Is the diffuser included, or do I buy it separately?', body: 'The diffuser is not included by default with the candle and essential oil combos; you can buy one separately to use with the oils. If you do not have a diffuser yet, you can still spread the scent with an aroma stone, diffuser wood, or a candle warmer lamp.' },
+  { title: 'What if my order arrives damaged?', body: 'Please take a photo or video of the product as soon as you open the box and contact An Nhiên Cố Đô by phone at 0374.113.186 or by email at annhiencodo@gmail.com. Items damaged in transit will be replaced.' },
+  { title: 'How do I remove excess candle wax?', body: 'This is for the candle warmer lamp — a product An Nhiên Cố Đô is about to launch. The lamp melts the wax from the top down, with no flame; after many uses, the liquid wax on the surface gradually loses its scent. While the wax is still warm and liquid, use a 50–60 ml syringe to draw the excess wax out, then empty it into the trash, or into a heat-proof cup so the wax can cool and harden before going into the trash. Never pour wax into a sink or toilet — hardened wax will clog the pipes. Removing the top layer also lets the fresh wax underneath release its scent more clearly.' }
+];
+
+/* ================================================================
+   LANGUAGE VI / EN
+   - The toggle in the navbar (desktop) and inside the mobile menu
+     both call setLang(). The choice is remembered on this device.
+   - Static text is translated by matching the exact Vietnamese
+     text on the page; anything not in the dictionary below simply
+     stays in Vietnamese, so editing Vietnamese copy never breaks
+     the page.
+   ================================================================ */
+const I18N_EN = {
+  'Trang chủ': 'Home',
+  'Bộ sưu tập': 'Collection',
+  'Danh mục': 'Categories',
+  'Câu chuyện': 'Our Story',
+  'Combo & quà tặng': 'Combos & Gifts',
+  'Hỏi đáp': 'FAQ',
+  'Ngôn ngữ': 'Language',
+  'Hương Xưa Đất Huế': 'Scents of Old Hue',
+  'Hương thơm thủ công — Độc bản từ Cố Đô': 'Handcrafted scents — Unique to the Old Capital',
+  'An Nhiên Cố Đô xin chào,': 'Hello from An Nhiên Cố Đô,',
+  'Cảm ơn bạn đã tin chọn chúng mình giữa vô vàn thương hiệu ngoài kia. Chúc bạn cùng gia đình và người thương có thật nhiều phút giây thư giãn bên các sản phẩm hương thơm tự nhiên từ An Nhiên nhé!': 'Thank you for choosing us among so many brands out there. We wish you, your family and your loved ones many relaxing moments with An Nhiên\u2019s natural scented products!',
+  'Khám phá bộ sưu tập': 'Explore the collection',
+  'Câu chuyện thương hiệu': 'Our brand story',
+  'Âm thanh đang tắt — chạm loa để nghe thử': 'Sound is off — tap the speaker to listen',
+  'Bộ sưu tập nổi bật': 'Featured collection',
+  'Nến thơm': 'Scented candles',
+  'Nến gốm thủ công với các mùi hương Sứ, Sen, Nhài, Quế và Đinh Hương — thắp lên là thấy Cố Đô.': 'Handcrafted ceramic candles in Porcelain Flower, Lotus, Jasmine, Cinnamon and Clove — light one and the Old Capital is with you.',
+  'Thiết kế hộp & quà tặng': 'Gift box design',
+  'Những bộ quà chỉn chu với thiệp cảm ơn viết tay — thay bạn gửi lời yêu thương và tri ân.': 'Thoughtful gift sets with hand-written thank-you cards — sending your love and gratitude for you.',
+  'Tinh dầu': 'Essential oils',
+  'Tinh dầu thiên nhiên cho máy xông và không gian sống — thanh mát, ấm áp theo từng nốt hương.': 'Natural essential oils for diffusers and living spaces — fresh or warm, note by note.',
+  'Xem thêm': 'View more',
+  'Danh mục sản phẩm': 'Product categories',
+  'Ba dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.': 'Three handcrafted product lines — choose a scent and bring the whole Old Capital home.',
+  'Gốm 275 gr, Thủy Tinh 240gr & Thủy Tinh 170gr, năm mùi hương để lựa chọn': 'Ceramic 275 g, Glass 240 g & Glass 170 g, in a range of scents to choose from',
+  'Đinh Hương, Tràm, Tùng, Quế và Sả Chanh — chai 50ml | 20ml': 'Clove, Cajeput, Pine, Cinnamon and Lemongrass — 50 ml | 20 ml bottles',
+  'Cao tràm': 'Cajeput balm',
+  'Nấu cô đặc từ thảo dược, hũ 30g & 10g tiện mang theo': 'Concentrated from natural herbs — handy 30 g & 10 g jars to carry with you',
+  'Xem chi tiết': 'View details',
+  'Khám phá cách An Nhiên Cố Đô ra đời': 'Discover how An Nhiên Cố Đô began',
+  'Câu chuyện An Nhiên': 'The An Nhiên story',
+  'Một chút Cố Đô, một khoảng an nhiên': 'A touch of the Old Capital, a moment of calm',
+  'Khởi nguồn': 'Our beginnings',
+  'Rời Huế lập nghiệp, nỗi nhớ quê nhà ùa về qua từng mùi hương: tràm cổ kính, sứ thanh tao, quế - đinh hương trầm ấm. Chắt lọc niềm thương ấy, An Nhiên Cố Đô đã ra đời.': 'Leaving Hue to build a life elsewhere, homesickness returned with every scent: ancient cajeput, graceful porcelain flower, deep and warm cinnamon and clove. Distilled from that longing, An Nhiên Cố Đô was born.',
+  'Dấu ấn Cố Đô': 'The mark of the Old Capital',
+  'Từng hũ nến thơm, lọ tinh dầu hay cao tràm của An Nhiên Cố Đô đều gom góp chút bình yên xứ Huế, mang dáng hình Cổng Ngọ Môn cùng 8 mùi hương bản địa: Sen, Nhài, Sứ, Bưởi, Chanh Sả, Quế, Tràm, Đinh Hương. Mộc mạc, rất Huế mà cũng rất Việt Nam — tất cả được gói ghém thành món quà gửi những người con xa xứ và bạn bè quốc tế.': 'Every candle, oil bottle and balm jar from An Nhiên Cố Đô gathers a little of Hue\u2019s peace, carrying the shape of the Ngọ Môn Gate and 8 native scents: Lotus, Jasmine, Porcelain Flower, Pomelo, Lemongrass, Cinnamon, Cajeput and Clove. Rustic, unmistakably Hue and unmistakably Vietnamese — wrapped as a gift for those far from home and for friends around the world.',
+  'Điều gửi gắm': 'Our message to you',
+  'Mong rằng chút hương dịu lành từ An Nhiên Cố Đô sẽ sưởi ấm không gian sống, mang lại sự an yên cho tâm hồn bạn và trở thành món quà ý nghĩa gửi trao người thương.': 'We hope An Nhiên Cố Đô\u2019s gentle scents will warm your living space, bring calm to your soul, and become a meaningful gift for the people you love.',
+  'Khám phá các combo': 'Explore the combos',
+  'Quà tặng': 'Gifts',
+  'Combo và quà tặng': 'Combos & gifts',
+  'Quà tặng tinh tế, gửi trọn tâm tình': 'Thoughtful gifts, sent with heartfelt care',
+  'Trao hương thơm, gửi lời quan tâm': 'Give a scent, send your love',
+  'Những bộ quà kết hợp nến thơm và tinh dầu từ An Nhiên Cố Đô thay bạn gửi lời yêu thương đến người thân, lời tri ân đến thầy cô và những người bạn trân quý.': 'Gift sets combining An Nhiên Cố Đô candles and essential oils send your love to family, your gratitude to teachers, and your appreciation to dear friends.',
+  'Các combo được giới thiệu quanh năm, cùng ưu đãi vào những dịp đặc biệt như 20/10, 20/11 và 2/9. Khám phá bộ quà phù hợp để mỗi món quà đều mang dấu ấn của sự quan tâm.': 'Our combos are available all year round, with special offers on occasions such as 20/10, 20/11 and 2/9. Find the right gift set, so every present carries your personal touch of care.',
+  'Dù là quà tặng người thân, lời cảm ơn thầy cô hay món quà cho một dịp đặc biệt, bạn luôn có thể tìm thấy lựa chọn phù hợp trong các combo được giới thiệu quanh năm.': 'Whether it is a gift for family, a thank-you for a teacher, or something for a special occasion, you will always find a fitting choice among our year-round combos.',
+  'Hiện có': 'Available now',
+  'Các combo hiện có': 'Current combos',
+  'Combo 1 — Hộp quà sang trọng': 'Combo 1 — Luxury gift box',
+  'Cốc nến thơm kèm hộp diêm thủ công, thiệp cảm ơn viết tay và hộp quà trang trí chỉn chu — sẵn sàng để trao tặng.': 'A scented candle with a handcrafted matchbox, a hand-written thank-you card and a beautifully decorated gift box — ready to give.',
+  'Xem chi tiết combo': 'View combo details',
+  'Cảm nhận': 'Testimonials',
+  'Khách hàng nói gì về An Nhiên': 'What our customers say',
+  'Những chia sẻ thật từ khách hàng trong buổi phỏng vấn thực địa của An Nhiên Cố Đô.': 'Real stories from customers at An Nhiên Cố Đô\u2019s on-site interviews.',
+  '(Đang dùng video mẫu để căn giao diện — sẽ thay bằng video phỏng vấn thật sau.)': '(Sample videos are being used to set up the layout — the real interview videos will replace them.)',
+  'Các video phỏng vấn khác': 'More interview videos',
+  'Âm lượng': 'Volume',
+  'Bạn muốn tìm hiểu điều gì?': 'What would you like to know?',
+  'Làm sao để chọn mùi hương phù hợp?': 'How do I choose the right scent?',
+  'Nến thơm có thời gian đốt bao lâu?': 'How long does a scented candle burn?',
+  'Sử dụng và bảo quản nến thơm như thế nào?': 'How do I use and store a scented candle?',
+  'Tinh dầu được sử dụng như thế nào?': 'How do I use the essential oils?',
+  'Tôi có thể chọn sản phẩm để làm quà tặng không?': 'Can I choose products to make a gift?',
+  'Máy xông là sản phẩm đi kèm hay phải mua ngoài?': 'Is the diffuser included, or do I buy it separately?',
+  'Nếu sản phẩm bị hư hỏng khi nhận hàng, tôi cần làm gì?': 'What if my order arrives damaged?',
+  'Làm sao để hút sáp nến dư?': 'How do I remove excess candle wax?',
+  'Giải đáp': 'Answers',
+  'Làm sao để chọn mùi hương phù hợp': 'How to choose the right scent',
+  'Vẫn còn thắc mắc? Gọi': 'Still have questions? Call',
+  'hoặc gửi email tới': 'or email us at',
+  '— An Nhiên luôn sẵn lòng tư vấn.': '— An Nhiên is always happy to help.',
+  'Liên hệ với An Nhiên': 'Contact An Nhiên',
+  'Để chúng tôi tư vấn mùi hương': 'Let us find the scent',
+  'dành riêng cho bạn': 'made just for you',
+  'Kể cho An Nhiên nghe về không gian và người bạn muốn tặng — chúng tôi sẽ gợi ý mùi hương và combo phù hợp nhất.': 'Tell An Nhiên about your space and the person you are gifting — we will suggest the scent and combo that fit best.',
+  'Gọi 0374.113.186': 'Call 0374.113.186',
+  'Gửi email tư vấn': 'Email us for advice',
+  'Giới thiệu': 'About us',
+  'An Nhiên Cố Đô là nơi lưu giữ và tôn vinh những giá trị văn hóa truyền thống. Qua từng sản phẩm, chúng tôi mong muốn trao gửi đến bạn một không gian tĩnh lặng, mang lại sự thư thái giữa nhịp sống hiện đại.': 'An Nhiên Cố Đô preserves and honours traditional cultural values. Through every product, we hope to bring you a quiet space of calm amid the pace of modern life.',
+  'Thông tin liên hệ': 'Contact information',
+  'Địa chỉ: Số 6, Ngách 2/20, Phường Hoàng Liệt, Thành phố Hà Nội, Việt Nam': 'Address: No. 6, Alley 2/20, Hoang Liet Ward, Hanoi, Vietnam',
+  'Điện thoại:': 'Phone:',
+  'Mã số thuế: 031192004628': 'Tax code: 031192004628',
+  'Về An Nhiên': 'About An Nhiên',
+  'Tầm nhìn và sứ mệnh': 'Vision & mission',
+  'Câu chuyện khởi nguồn': 'How we began',
+  'Phiếu chứng nhận thử nghiệm': 'Test certificates',
+  'Liên kết nhanh': 'Quick links',
+  'Sản phẩm của chúng tôi': 'Our products',
+  'Bản quyền thuộc về': 'Copyright belongs to',
+  '. Mọi quyền được bảo lưu.': '. All rights reserved.',
+  'Sản phẩm thủ công': 'Handcrafted product',
+  'Dung tích': 'Size',
+  'Các mùi hương khác': 'Other scents',
+  'Chi tiết combo': 'Combo details'
+};
+const PAGE_TITLES = {
+  vi: 'An Nhiên Cố Đô — Hương thơm tự nhiên từ Cố Đô Huế',
+  en: 'An Nhiên Cố Đô — Natural scents from the Old Capital of Hue'
+};
+(function () {
+  const SKIP = '.lang-toggle, #testiSubs, #testiList, script, style';
+  let savedNodes = null;
+  function collectNodes() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        if (node.parentElement && node.parentElement.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const out = [];
+    let n;
+    while ((n = walker.nextNode())) out.push({ node: n, vi: n.nodeValue });
+    return out;
+  }
+  function applyLang(lang) {
+    if (!savedNodes) savedNodes = collectNodes();
+    document.documentElement.lang = lang;
+    document.title = PAGE_TITLES[lang] || PAGE_TITLES.vi;
+    savedNodes.forEach(({ node, vi }) => {
+      if (lang === 'vi') { if (node.nodeValue !== vi) node.nodeValue = vi; return; }
+      const core = vi.trim();
+      const en = I18N_EN[core];
+      if (en) node.nodeValue = vi.replace(core, en);
+    });
+    document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    try { localStorage.setItem('annhien-lang', lang); } catch (e) {}
+    if (typeof showFaq === 'function' && typeof curFaq !== 'undefined') showFaq(curFaq);
+    if (typeof window.__testiRenderLang === 'function') window.__testiRenderLang();
+  }
+  window.__setLang = applyLang;
+  document.querySelectorAll('.lang-opt').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  let initial = 'vi';
+  try { initial = localStorage.getItem('annhien-lang') || 'vi'; } catch (e) {}
+  if (initial === 'en') applyLang('en');
+  else document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === 'vi'));
+})();
+
+/* ---------------- Dock: hide while the hero is on screen ---------------- */
+(function () {
+  const dock = document.querySelector('.dock');
+  const hero = document.getElementById('hero');
+  if (!dock || !hero || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => dock.classList.toggle('dock-hidden', e.isIntersecting));
+  }, { threshold: 0 });
+  io.observe(hero);
+})();
