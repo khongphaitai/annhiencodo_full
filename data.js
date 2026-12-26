@@ -13,12 +13,26 @@
    "photo"     : ảnh chính (nằm trong thư mục assets/images)
    "pills"     : các nút dung tích / phân loại (to trước, nhỏ sau)
    "pillPhotos": ảnh đổi theo từng nút pills (chỉ cao tràm có)
+   "prices"    : giá theo từng nút dung tích, xếp cùng thứ tự với
+                 "pills" (nến: gốm 275 trước...). Khách bấm dung
+                 tích nào, popup hiện giá của dung tích đó.
+   "price"     : giá cố định (chỉ máy phun sương, 3 màu đồng giá)
+   "pillNotes" : dòng chú thích nhỏ cạnh giá theo dung tích
+                 (nến thơm: thời gian cháy)
    "thumbs"    : các ảnh nhỏ để khách bấm đổi mùi trong popup
    "photos"    : (chỉ nến thơm) 3 ảnh của 1 mùi, xếp theo đúng thứ tự
                  nút dung tích [gốm 275, thủy tinh 240, thủy tinh 170].
                  Chỗ nào chưa có ảnh thì để trống "" -> web tự hiện
                  ảnh "Ảnh đang cập nhật". Có ảnh rồi thì chỉ cần điền
                  đường dẫn vào giữa cặp dấu ngoặc kép đó.
+   "pillsLabel": chữ tiêu đề trên hàng nút chọn (mặc định "Dung tích",
+                 máy xông là "Chọn mẫu")
+   "pillSpecs" : (chỉ máy xông) thông số kỹ thuật theo từng mẫu,
+                 xếp cùng thứ tự với "pills"
+   "specs"     : (chỉ máy phun sương) các ô thông số kỹ thuật hiện
+                 trong popup thay cho nút dung tích, không bấm được
+   "thumbsLabel": chữ tiêu đề trên hàng ảnh nhỏ (mặc định
+                 "Các mùi hương khác", máy phun sương là "Các màu máy")
    "rows"      : các mục nội dung trong popup combo
                  ("head" = tiêu đề mục, "body" = nội dung)
 
@@ -46,6 +60,16 @@ const PRODUCTS = {
       "Gốm 275 gr",
       "Thủy Tinh 240gr",
       "Thủy Tinh 170gr"
+    ],
+    "prices": [
+      "458.000đ",
+      "358.000đ",
+      "258.000đ"
+    ],
+    "pillNotes": [
+      "Thời gian cháy 45 – 50 giờ",
+      "Thời gian cháy 35 – 40 giờ",
+      "Thời gian cháy 25 – 30 giờ"
     ],
     "thumbs": [
       {
@@ -140,6 +164,10 @@ const PRODUCTS = {
       "50ml",
       "20ml"
     ],
+    "prices": [
+      "286.000đ",
+      "176.000đ"
+    ],
     "thumbs": [
       {
         "photo": "assets/images/popup-oil-main.jpg",
@@ -177,9 +205,94 @@ const PRODUCTS = {
       "30g",
       "10g"
     ],
+    "prices": [
+      "95.000đ",
+      "45.000đ"
+    ],
     "pillPhotos": [
       "assets/images/popup-caotram-30g.png",
       "assets/images/popup-caotram-10g.jpg"
+    ],
+    "thumbs": []
+  },
+  /* ==================== MÁY PHUN SƯƠNG TINH DẦU Ô TÔ ==================== */
+  "diffuser": {
+    "title": "Máy phun sương tinh dầu ô tô",
+    "sub": "Máy phun sương nhỏ gọn đặt vừa khay cốc trên xe, dùng cùng tinh dầu An Nhiên Cố Đô — hương thơm lan nhẹ khắp khoang lái, cho mỗi chuyến đi thêm thư thái.",
+    "photo": "assets/images/popup-diffuser-den.jpg",
+    "price": "286.000đ",
+    "specs": [
+      "Dung tích 100ml",
+      "Nặng 0,2kg",
+      "Sạc USB Type-C",
+      "Công suất 9W",
+      "Độ ồn 36dB"
+    ],
+    "thumbsLabel": "Các màu máy",
+    "thumbs": [
+      {
+        "photo": "assets/images/popup-diffuser-den.jpg",
+        "title": "Máy phun sương tinh dầu ô tô",
+        "sub": "Màu Đen — sang trọng, hợp mọi nội thất xe."
+      },
+      {
+        "photo": "assets/images/popup-diffuser-van-go-sang.jpg",
+        "title": "Máy phun sương tinh dầu ô tô",
+        "sub": "Màu Vân gỗ sáng — ấm áp, gần gũi như gỗ thật."
+      },
+      {
+        "photo": "assets/images/popup-diffuser-nau-dam-van-go.jpg",
+        "title": "Máy phun sương tinh dầu ô tô",
+        "sub": "Màu Nâu đậm vân gỗ — trầm ấm, đẳng cấp."
+      }
+    ]
+  },
+  /* ==================== MÁY XÔNG TINH DẦU (TRONG NHÀ) ==================== */
+  "xong": {
+    "title": "Máy xông tinh dầu",
+    "sub": "Máy xông siêu âm cho phòng ngủ, phòng khách — đèn LED 7 màu tự chuyển đổi, điều khiển từ xa tiện lợi, hương tinh dầu lan đều khắp không gian.",
+    "photo": "assets/images/popup-xong-tulip-ran.jpg",
+    "pillsLabel": "Chọn mẫu",
+    "pills": [
+      "Tulip Rạn",
+      "Tulip Đen - Vàng",
+      "Tulip Nan sọc",
+      "Tulip Lưới",
+      "Trụ trắng"
+    ],
+    "prices": [
+      "286.000đ",
+      "276.000đ",
+      "326.000đ",
+      "326.000đ",
+      "186.000đ"
+    ],
+    "pillPhotos": [
+      "assets/images/popup-xong-tulip-ran.jpg",
+      "assets/images/popup-xong-tulip-den-vang.jpg",
+      "assets/images/popup-xong-tulip-nan-soc.jpg",
+      "assets/images/popup-xong-tulip-luoi.jpg",
+      "assets/images/popup-xong-tru-trang.jpg"
+    ],
+    "pillSpecs": [
+      ["Dung tích 550ml", "Công suất 16W", "Hẹn giờ 1/3/6 giờ", "Hết nước tự ngắt", "Đèn LED 7 màu", "Điều khiển từ xa", "Độ ồn 36dB"],
+      ["Dung tích 550ml", "Công suất 16W", "Hẹn giờ 1/3/6 giờ", "Hết nước tự ngắt", "Đèn LED 7 màu", "Điều khiển từ xa", "Độ ồn 36dB"],
+      ["Dung tích 550ml", "Công suất 16W", "Hẹn giờ 1/3/6 giờ", "Hết nước tự ngắt", "Đèn LED 7 màu", "Điều khiển từ xa", "Độ ồn 36dB"],
+      ["Dung tích 550ml", "Công suất 16W", "Hẹn giờ 1/3/6 giờ", "Hết nước tự ngắt", "Đèn LED 7 màu", "Điều khiển từ xa", "Độ ồn 36dB"],
+      ["Dung tích 300ml", "Công suất 8W", "Hẹn giờ 1/2/3 giờ", "Đèn LED 7 màu", "Điều khiển từ xa", "Độ ồn 36dB"]
+    ],
+    "thumbs": []
+  },
+  /* ==================== BỘ DỤNG CỤ CẮT BẤC NẾN ==================== */
+  "catbac": {
+    "title": "Bộ dụng cụ cắt bấc nến",
+    "sub": "Sau mỗi lần thắp, cắt ngắn bấc nến trước khi thắp lại giúp ngọn lửa cháy đều, ổn định và tránh khói đen ám cốc. Bộ gồm móc tim nến căn chỉnh bấc và kéo cắt bấc gọn gàng, đựng trong hộp quà sang trọng.",
+    "photo": "assets/images/popup-cat-bac.jpg",
+    "price": "210.000đ",
+    "specs": [
+      "Móc tim nến",
+      "Kéo cắt bấc",
+      "Hộp quà tặng"
     ],
     "thumbs": []
   }

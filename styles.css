@@ -243,6 +243,16 @@ a{text-decoration:none;color:inherit}
 .dock .dock-zalo img{width:100%;height:100%;object-fit:cover}
 .dock .dock-mail{background:var(--navy)}
 .dock .dock-mail svg{width:22px;height:22px;fill:#fff}
+.dock .dock-shopee{background:#ee4d2d}
+.dock .dock-shopee svg{width:26px;height:26px;fill:#fff}
+.dock .dock-tiktok{background:#111}
+.dock .dock-tiktok svg{width:22px;height:22px;fill:#fff}
+.social-circle.social-shopee,.social-circle.social-tiktok{background:#fff}
+.social-shopee svg{width:22px;height:22px;fill:#ee4d2d}
+.social-shopee svg text{fill:#fff}
+.social-tiktok svg{width:19px;height:19px;fill:#111}
+.pm-buy{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#ee4d2d;color:#fff;font-weight:800;font-size:15px;padding:12px 26px;border-radius:999px;box-shadow:0 8px 20px rgba(238,77,45,.35);transition:transform .2s,box-shadow .2s}
+.pm-buy:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(238,77,45,.45)}
 .dock .dock-top{background:var(--gold)}
 .dock .dock-top svg{width:20px;height:20px;stroke:var(--brown)}
 
@@ -260,7 +270,8 @@ a{text-decoration:none;color:inherit}
   transition:transform .2s,background .2s}
 .modal-close:hover{transform:rotate(90deg);background:var(--gold)}
 .modal-close svg{width:20px;height:20px;stroke:currentColor;flex:none}
-.product-scroll{display:grid;grid-template-columns:minmax(220px,406px) 1fr;gap:clamp(24px,3vw,56px)}
+.product-scroll{display:grid;grid-template-columns:minmax(220px,406px) minmax(0,1fr);gap:clamp(24px,3vw,56px)}
+.pm-body{min-width:0}
 .pm-photo{width:100%;height:clamp(320px,55vh,595px);object-fit:cover;border-radius:12px}
 .pm-photo--caotram{object-position:50% 85%}
 .pm-kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
@@ -270,9 +281,33 @@ a{text-decoration:none;color:inherit}
 .pm-pills{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .pm-pill{background:#fff;border:1.5px solid var(--line);border-radius:999px;min-width:104px;padding:10px 20px;text-align:center;font-size:14px;font-weight:600;transition:border-color .15s,background .15s}
 .pm-pill.active{background:var(--gold);border-color:#c49b3a;font-weight:800}
-.pm-thumbs{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.pm-price{font-size:27px;font-weight:800;color:#783a35;margin-top:14px;line-height:1.2}
+.pm-price-note{display:inline-block;margin-left:12px;font-size:13.5px;font-weight:600;color:var(--muted);vertical-align:middle}
+.featured-body .featured-price{font-size:16.5px;font-weight:800;color:#783a35;flex:none}
+.category-price{display:block;margin-top:12px;font-size:17px;font-weight:800;color:#783a35}
+.pm-specs[hidden]{display:none}
+.pm-spec{background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;text-align:center;font-size:14px;font-weight:600;color:var(--brown)}
+/* Scent/cup selector: one horizontal overflow strip (shift+scroll, drag the
+   scrollbar, swipe, or use the arrow buttons) instead of wrapping rows,
+   so any number of scents keeps the popup layout symmetric. */
+.pm-thumbs-strip{position:relative;margin-top:10px}
+.pm-thumbs{display:flex;gap:14px;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;
+  padding:6px 4px 12px;scrollbar-width:thin;scrollbar-color:var(--accent) rgba(36,32,24,.08)}
+.pm-thumbs::-webkit-scrollbar{height:6px}
+.pm-thumbs::-webkit-scrollbar-track{background:rgba(36,32,24,.08);border-radius:99px}
+.pm-thumbs::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
 .pm-thumbs:empty{display:none}
-.pm-thumb{width:120px;max-width:26%;aspect-ratio:174/235;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.9;transition:transform .2s,box-shadow .2s,opacity .2s}
+.pm-thumb{flex:0 0 auto;width:112px;scroll-snap-align:start;aspect-ratio:174/235;object-fit:cover;border-radius:10px;cursor:pointer;opacity:.9;transition:transform .2s,box-shadow .2s,opacity .2s}
+.pm-thumbs-nav{position:absolute;top:calc(50% - 9px);transform:translateY(-50%);z-index:2;
+  width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+  background:#fff;border:1px solid var(--line);border-radius:50%;color:var(--brown);
+  box-shadow:0 6px 16px rgba(36,32,24,.22);cursor:pointer;transition:opacity .2s,background .2s}
+.pm-thumbs-nav svg{width:17px;height:17px;stroke:currentColor}
+.pm-thumbs-nav:hover{background:var(--gold)}
+.pm-thumbs-nav.prev{left:-12px}
+.pm-thumbs-nav.next{right:-12px}
+.pm-thumbs-nav[disabled]{opacity:0;pointer-events:none}
+.pm-thumbs-strip.no-overflow .pm-thumbs-nav{display:none}
 .pm-thumb:hover{transform:translateY(-4px);opacity:1}
 .pm-thumb.active{box-shadow:0 0 0 3px var(--accent);opacity:1}
 .combo-scroll{padding-top:clamp(24px,2.6vw,44px)}
@@ -306,15 +341,6 @@ body.no-scroll{overflow:hidden}
 @keyframes eqBounce{0%,100%{height:5px}50%{height:15px}}
 .music-btn.playing{box-shadow:0 0 0 0 rgba(241,205,122,.55);animation:soundPulse 2.2s ease-out infinite}
 @keyframes soundPulse{0%{box-shadow:0 0 0 0 rgba(241,205,122,.5)}70%{box-shadow:0 0 0 14px rgba(241,205,122,0)}100%{box-shadow:0 0 0 0 rgba(241,205,122,0)}}
-.sound-status{position:absolute;z-index:4;left:84px;bottom:35px;display:inline-flex;align-items:center;gap:8px;background:rgba(20,14,8,.55);color:#fff;
-  font-size:12.5px;font-weight:600;letter-spacing:.02em;padding:8px 14px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  border:1px solid rgba(255,255,255,.28);cursor:pointer;transition:background .2s;white-space:nowrap}
-.sound-status:hover{background:rgba(20,14,8,.75)}
-.sound-status .dot-live{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.5);flex:none}
-.sound-status.on .dot-live{background:#7ed491}
-@media (max-width:760px){
-  .sound-status{display:none}
-}
 @media (prefers-reduced-motion:reduce){
   .music-btn.playing{animation:none}
   .music-btn.playing .eq i{animation:none;height:10px}
@@ -334,6 +360,7 @@ body.no-scroll{overflow:hidden}
 
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
+  .category-grid{grid-template-columns:repeat(2,1fr)}
   .story-panel,.combo-panel{grid-template-columns:1fr}
   .story-photo{min-height:300px;max-height:440px}
   .faq-wrap{grid-template-columns:1fr}
@@ -356,7 +383,12 @@ body.no-scroll{overflow:hidden}
   .topbar-phone{display:none}
 }
 @media (max-width:760px){
-  .featured-grid,.category-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .featured-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+  .category-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .category-card{padding:24px 12px 20px}
+  .category-img{height:140px}
+  .category-label{font-size:17px}
+  .category-note{font-size:12.5px;padding:0 2px}
   .combo-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr}
   .hero{min-height:calc(88vh - 76px);min-height:calc(88svh - 76px);align-items:flex-start}
@@ -377,6 +409,10 @@ body.no-scroll{overflow:hidden}
   .dock{right:12px;top:auto;bottom:14px;transform:none;flex-direction:row;gap:9px}
   .dock a{width:44px;height:44px}
   .pm-thumbs{gap:10px}
+  .pm-thumb{width:88px}
+  .pm-thumbs-nav{width:34px;height:34px}
+  .pm-thumbs-nav.prev{left:-6px}
+  .pm-thumbs-nav.next{right:-6px}
   .social-row{gap:14px}
   html{scroll-padding-top:84px}
 }
@@ -396,12 +432,13 @@ body.no-scroll{overflow:hidden}
   .lang-row-mobile .lang-toggle{padding:7px 12px}
 }
 
-/* ---------- dock: auto-hide while the hero is on screen ---------- */
+/* ---------- dock: slide down while the hero is on screen ---------- */
 /* The fixed contact dock sits mid-right, exactly where the hero's
-   next-photo arrow is — so the dock fades out while any part of the
-   hero is visible and fades back in once the visitor scrolls past. */
-.dock{transition:opacity .3s ease,transform .3s ease}
-.dock.dock-hidden{opacity:0;pointer-events:none;transform:translateY(-50%) translateX(18px)}
+   next-photo arrow is — so while the hero is visible the dock slides
+   200px lower (still visible and clickable), then slides back to the
+   middle as soon as the visitor scrolls past the hero. */
+.dock{transition:transform .35s ease}
+.dock.dock-shift{transform:translateY(calc(-50% + 170px))}
 @media (max-width:760px){
-  .dock.dock-hidden{transform:translateY(18px)}
+  .dock.dock-shift{transform:none}
 }

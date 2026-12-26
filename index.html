@@ -62,7 +62,7 @@
 
   <div class="hero-panel">
     <div class="hero-badge">Hương thơm thủ công — Độc bản từ Cố Đô</div>
-    <p class="hero-brand">An Nhiên Cố Đô xin chào,</p>
+    <h1 class="hero-brand">An Nhiên Cố Đô xin chào,</h1>
     <p class="hero-welcome">Cảm ơn bạn đã tin chọn chúng mình giữa vô vàn thương hiệu ngoài kia. Chúc bạn cùng gia đình và người thương có thật nhiều phút giây thư giãn bên các sản phẩm hương thơm tự nhiên từ An Nhiên nhé!</p>
     <div class="hero-cta">
       <a class="btn btn-accent" href="#bo-suu-tap">Khám phá bộ sưu tập <span class="arr" aria-hidden="true">→</span></a>
@@ -76,9 +76,6 @@
   <button class="music-btn off" id="musicBtn" aria-label="Bật âm thanh thư giãn" aria-pressed="false" title="Bật / tắt âm thanh thư giãn">
     <img src="assets/images/speaker.png" alt="">
     <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-  </button>
-  <button class="sound-status" id="soundStatus" aria-label="Bật hoặc tắt âm thanh thư giãn">
-    <span class="dot-live" aria-hidden="true"></span><span id="soundStatusText">Âm thanh đang tắt — chạm loa để nghe thử</span>
   </button>
 
   <div class="hero-dots" id="heroDots">
@@ -102,14 +99,16 @@
         <div class="featured-body">
           <h3>Nến thơm</h3>
           <p>Nến gốm thủ công với các mùi hương Sứ, Sen, Nhài, Quế và Đinh Hương — thắp lên là thấy Cố Đô.</p>
+          <p class="featured-price">từ 258.000đ</p>
           <span class="text-link">Xem thêm <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </article>
-      <article class="featured-card" data-scroll-to="#combo" tabindex="0" role="button" aria-label="Xem hộp và quà tặng">
-        <div class="featured-media"><img src="assets/images/featured-gift.jpg" alt="Hộp quà sang trọng An Nhiên Cố Đô"></div>
+      <article class="featured-card" data-open-modal="diffuser" tabindex="0" role="button" aria-label="Xem máy phun sương tinh dầu ô tô">
+        <div class="featured-media"><img src="assets/images/featured-diffuser.jpg" alt="Máy phun sương tinh dầu ô tô An Nhiên Cố Đô"></div>
         <div class="featured-body">
-          <h3>Thiết kế hộp &amp; quà tặng</h3>
-          <p>Những bộ quà chỉn chu với thiệp cảm ơn viết tay — thay bạn gửi lời yêu thương và tri ân.</p>
+          <h3>Máy phun sương tinh dầu ô tô</h3>
+          <p>Máy phun sương nhỏ gọn đặt vừa khay cốc trên xe — hương tinh dầu lan nhẹ khắp khoang lái, cho mỗi chuyến đi thêm thư thái.</p>
+          <p class="featured-price">286.000đ</p>
           <span class="text-link">Xem thêm <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </article>
@@ -118,6 +117,7 @@
         <div class="featured-body">
           <h3>Tinh dầu</h3>
           <p>Tinh dầu thiên nhiên cho máy xông và không gian sống — thanh mát, ấm áp theo từng nốt hương.</p>
+          <p class="featured-price">từ 176.000đ</p>
           <span class="text-link">Xem thêm <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </article>
@@ -132,25 +132,49 @@
       <p class="eyebrow">Danh mục</p>
       <h2>Danh mục sản phẩm</h2>
       <div class="heading-rule"></div>
-      <p class="heading-sub">Ba dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.</p>
+      <p class="heading-sub">Sáu dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.</p>
     </div>
     <div class="category-grid reveal">
       <button class="category-card" data-open-modal="candle">
         <span class="category-img"><img src="assets/images/cat-candle.png" alt="Nến thơm"></span>
         <span class="category-label">Nến thơm</span>
         <span class="category-note">Gốm 275 gr, Thủy Tinh 240gr &amp; Thủy Tinh 170gr, năm mùi hương để lựa chọn</span>
+        <span class="category-price">từ 258.000đ</span>
         <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
       </button>
       <button class="category-card" data-open-modal="oil">
         <span class="category-img"><img src="assets/images/cat-oil.png" alt="Tinh dầu"></span>
         <span class="category-label">Tinh dầu</span>
         <span class="category-note">Đinh Hương, Tràm, Tùng, Quế và Sả Chanh — chai 50ml | 20ml</span>
+        <span class="category-price">từ 176.000đ</span>
         <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
       </button>
       <button class="category-card" data-open-modal="caotram">
         <span class="category-img"><img src="assets/images/cat-caotram.png" alt="Cao tràm"></span>
         <span class="category-label">Cao tràm</span>
         <span class="category-note">Nấu cô đặc từ thảo dược, hũ 30g &amp; 10g tiện mang theo</span>
+        <span class="category-price">từ 45.000đ</span>
+        <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
+      </button>
+      <button class="category-card" data-open-modal="diffuser">
+        <span class="category-img"><img src="assets/images/cat-diffuser.png" alt="Máy phun sương tinh dầu ô tô"></span>
+        <span class="category-label">Máy phun sương ô tô</span>
+        <span class="category-note">Đen, Vân gỗ sáng &amp; Nâu đậm vân gỗ — dung tích 100ml, sạc USB Type-C</span>
+        <span class="category-price">286.000đ</span>
+        <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
+      </button>
+      <button class="category-card" data-open-modal="xong">
+        <span class="category-img"><img src="assets/images/cat-xong.png" alt="Máy xông tinh dầu"></span>
+        <span class="category-label">Máy xông tinh dầu</span>
+        <span class="category-note">Trụ trắng 300ml &amp; Tulip 550ml — đèn 7 màu, điều khiển từ xa</span>
+        <span class="category-price">từ 186.000đ</span>
+        <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
+      </button>
+      <button class="category-card" data-open-modal="catbac">
+        <span class="category-img"><img src="assets/images/cat-cat-bac.jpg" alt="Bộ dụng cụ cắt bấc nến"></span>
+        <span class="category-label">Bộ dụng cụ cắt bấc</span>
+        <span class="category-note">Móc tim nến &amp; kéo cắt bấc — ngọn lửa ổn định, ít khói đen</span>
+        <span class="category-price">210.000đ</span>
         <span class="text-link">Xem chi tiết <span class="arr" aria-hidden="true">→</span></span>
       </button>
     </div>
@@ -291,6 +315,8 @@
         <a class="social-circle" href="https://www.facebook.com/profile.php?id=61551702510057" aria-label="Facebook"><img src="assets/icons/facebook.svg" alt="Facebook"></a>
         <a class="social-circle" href="mailto:annhiencodo@gmail.com" aria-label="Email"><img src="assets/icons/mail.svg" alt="Email"></a>
         <a class="social-zalo" href="https://zalo.me/0867111316" aria-label="Zalo"><img src="assets/images/zalo.png" alt="Zalo"></a>
+        <a class="social-circle social-shopee" href="https://vn.shp.ee/zyhpsxsW" target="_blank" rel="noopener" aria-label="Shopee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a3.4 3.4 0 0 1 3.4 3.4V7h3.1l-.9 13.2a1.6 1.6 0 0 1-1.6 1.5H8a1.6 1.6 0 0 1-1.6-1.5L5.5 7h3.1V6A3.4 3.4 0 0 1 12 2.6zm0 1.8a1.6 1.6 0 0 0-1.6 1.6v1h3.2V6A1.6 1.6 0 0 0 12 4.4z"/><text x="12" y="17.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ee4d2d">S</text></svg></a>
+        <a class="social-circle social-tiktok" href="https://www.tiktok.com/@an.nhin.c3" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6a6.1 6.1 0 1 1-6.1-6.1c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.8V3h3.1z"/></svg></a>
       </div>
     </div>
     <div class="footer-col">
@@ -309,9 +335,8 @@
 
 
 <div class="dock" aria-label="Liên hệ nhanh">
-  <a class="dock-call" href="tel:0374113186" aria-label="Gọi điện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
   <a class="dock-zalo" href="https://zalo.me/0867111316" aria-label="Nhắn Zalo"><img src="assets/images/zalo.png" alt="Zalo"></a>
-  <a class="dock-mail" href="mailto:annhiencodo@gmail.com" aria-label="Gửi email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+  <a class="dock-shopee" href="https://vn.shp.ee/zyhpsxsW" target="_blank" rel="noopener" aria-label="Mua trên Shopee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6a3.4 3.4 0 0 1 3.4 3.4V7h3.1l-.9 13.2a1.6 1.6 0 0 1-1.6 1.5H8a1.6 1.6 0 0 1-1.6-1.5L5.5 7h3.1V6A3.4 3.4 0 0 1 12 2.6zm0 1.8a1.6 1.6 0 0 0-1.6 1.6v1h3.2V6A1.6 1.6 0 0 0 12 4.4z"/><text x="12" y="17.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ee4d2d">S</text></svg></a>
   <a class="dock-top" href="#hero" aria-label="Về đầu trang"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </div>
 
@@ -325,10 +350,18 @@
       <p class="pm-kicker">Sản phẩm thủ công</p>
       <h3 class="pm-title" id="pmTitle"></h3>
       <p class="pm-sub" id="pmSub"></p>
-      <p class="pm-label">Dung tích</p>
+      <p class="pm-price" id="pmPrice"></p>
+      <a class="pm-buy" href="https://vn.shp.ee/zyhpsxsW" target="_blank" rel="noopener">Mua trên Shopee</a>
+      <p class="pm-label" id="pmPillsLabel">Dung tích</p>
       <div class="pm-pills" id="pmPills"></div>
+      <p class="pm-label" id="pmSpecsLabel" hidden>Thông số kỹ thuật</p>
+      <div class="pm-pills pm-specs" id="pmSpecs" hidden></div>
       <p class="pm-label" id="pmThumbsLabel">Các mùi hương khác</p>
-      <div class="pm-thumbs" id="pmThumbs"></div>
+      <div class="pm-thumbs-strip" id="pmThumbsStrip">
+        <button class="pm-thumbs-nav prev" id="pmThumbsPrev" type="button" aria-label="Xem các mùi trước"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button>
+        <div class="pm-thumbs" id="pmThumbs"></div>
+        <button class="pm-thumbs-nav next" id="pmThumbsNext" type="button" aria-label="Xem các mùi tiếp theo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></button>
+      </div>
     </div>
     </div>
   </div>

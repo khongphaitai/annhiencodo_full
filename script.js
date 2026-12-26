@@ -72,8 +72,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
    No file is downloaded: no copyright risk, no page weight, seamless endless loop. */
 (function () {
   const btn = document.getElementById('musicBtn');
-  const statusBtn = document.getElementById('soundStatus');
-  const statusText = document.getElementById('soundStatusText');
   const cards = Array.from(document.querySelectorAll('[data-sound-mode]'));
   const volRange = document.getElementById('volRange');
   const volVal = document.getElementById('volVal');
@@ -188,11 +186,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     btn.classList.toggle('off', !playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('aria-label', playing ? 'Tắt âm thanh thư giãn' : 'Bật âm thanh thư giãn');
-    statusBtn.classList.toggle('on', playing);
-    const en = document.documentElement.lang === 'en';
-    statusText.textContent = mode === 'ambient' ? (en ? 'Playing: Relaxing ambient · tap to stop' : 'Đang phát: Ambient thư giãn · chạm để tắt')
-      : mode === 'music' ? (en ? 'Playing: Looping background music · tap to stop' : 'Đang phát: Nhạc nền lặp · chạm để tắt')
-      : (en ? 'Sound is off — tap the speaker to listen' : 'Âm thanh đang tắt — chạm loa để nghe thử');
     const labels = {
       ambient: ['● Đang phát ambient — chạm để tắt', '▶ Nghe thử ambient'],
       music: ['● Đang phát nhạc nền — chạm để tắt', '▶ Nghe thử nhạc nền'],
@@ -231,7 +224,6 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     updateUI();
   }
   btn.addEventListener('click', () => { if (mode === 'off') startMode('ambient'); else stopSound(); });
-  statusBtn.addEventListener('click', () => { if (mode === 'off') startMode('ambient'); else stopSound(); });
   cards.forEach(c => c.addEventListener('click', () => {
     const m = c.dataset.soundMode;
     if (m === 'off' || m === mode) stopSound(); else startMode(m);
@@ -297,9 +289,38 @@ document.addEventListener('keydown', e => {
 const pmPhoto = document.getElementById('pmPhoto');
 const pmTitle = document.getElementById('pmTitle');
 const pmSub = document.getElementById('pmSub');
+const pmPrice = document.getElementById('pmPrice');
 const pmPills = document.getElementById('pmPills');
+const pmPillsLabel = document.getElementById('pmPillsLabel');
+const pmSpecs = document.getElementById('pmSpecs');
+const pmSpecsLabel = document.getElementById('pmSpecsLabel');
 const pmThumbs = document.getElementById('pmThumbs');
 const pmThumbsLabel = document.getElementById('pmThumbsLabel');
+const pmThumbsStrip = document.getElementById('pmThumbsStrip');
+const pmThumbsPrev = document.getElementById('pmThumbsPrev');
+const pmThumbsNext = document.getElementById('pmThumbsNext');
+
+/* Overflow strip for the scent/cup selector: arrows scroll two thumbs at a
+   time; shift+scroll, scrollbar drag and swipe work natively. Arrows hide
+   when everything fits (e.g. essential oil) and fade out at each end. */
+function updateThumbsNav() {
+  if (!pmThumbsStrip) return;
+  const max = pmThumbs.scrollWidth - pmThumbs.clientWidth;
+  pmThumbsStrip.classList.toggle('no-overflow', max <= 4);
+  pmThumbsPrev.disabled = pmThumbs.scrollLeft <= 4;
+  pmThumbsNext.disabled = pmThumbs.scrollLeft >= max - 4;
+}
+function scrollThumbs(dir) {
+  const thumb = pmThumbs.querySelector('.pm-thumb');
+  const step = thumb ? (thumb.offsetWidth + 14) * 2 : 260;
+  pmThumbs.scrollBy({ left: dir * step, behavior: 'smooth' });
+}
+if (pmThumbsStrip) {
+  pmThumbsPrev.addEventListener('click', () => scrollThumbs(-1));
+  pmThumbsNext.addEventListener('click', () => scrollThumbs(1));
+  pmThumbs.addEventListener('scroll', updateThumbsNav, { passive: true });
+  window.addEventListener('resize', updateThumbsNav);
+}
 
 function openProduct(key) {
   const p = PRODUCTS[key];
@@ -314,14 +335,45 @@ function openProduct(key) {
     else src = (t && t.photo) || p.photo;
     pmPhoto.src = src;
   }
+  function applyPrice() {
+    const price = p.prices ? p.prices[curPill] : p.price;
+    const note = p.pillNotes ? p.pillNotes[curPill] : '';
+    pmPrice.innerHTML = '';
+    if (!price) { pmPrice.style.display = 'none'; return; }
+    pmPrice.style.display = '';
+    pmPrice.appendChild(document.createTextNode(price));
+    if (note) {
+      const n = document.createElement('span');
+      n.className = 'pm-price-note';
+      n.textContent = note;
+      pmPrice.appendChild(n);
+    }
+  }
   pmPhoto.alt = p.title;
   pmPhoto.classList.toggle('pm-photo--caotram', key === 'caotram');
+  function applySpecs() {
+    const specs = p.pillSpecs ? p.pillSpecs[curPill] : p.specs;
+    pmSpecs.innerHTML = '';
+    if (!specs || !specs.length) { pmSpecs.hidden = true; pmSpecsLabel.hidden = true; return; }
+    pmSpecs.hidden = false; pmSpecsLabel.hidden = false;
+    specs.forEach(label => {
+      const chip = document.createElement('span');
+      chip.className = 'pm-spec';
+      chip.textContent = label;
+      pmSpecs.appendChild(chip);
+    });
+  }
   pmTitle.textContent = p.title;
   pmSub.textContent = p.sub;
   applyPhoto();
+  applyPrice();
+  applySpecs();
 
   pmPills.innerHTML = '';
-  p.pills.forEach((label, i) => {
+  pmPillsLabel.textContent = p.pillsLabel || 'Dung tích';
+  pmPillsLabel.style.display = (p.pills && p.pills.length) ? '' : 'none';
+  pmPills.style.display = (p.pills && p.pills.length) ? '' : 'none';
+  (p.pills || []).forEach((label, i) => {
     const b = document.createElement('button');
     b.className = 'pm-pill' + (i === 0 ? ' active' : '');
     b.textContent = label;
@@ -330,12 +382,15 @@ function openProduct(key) {
       b.classList.add('active');
       curPill = i;
       applyPhoto();
+      applyPrice();
+      applySpecs();
     });
     pmPills.appendChild(b);
   });
 
   pmThumbs.innerHTML = '';
   pmThumbsLabel.style.display = p.thumbs.length ? '' : 'none';
+  pmThumbsLabel.textContent = p.thumbsLabel || 'Các mùi hương khác';
   p.thumbs.forEach((t, i) => {
     const img = document.createElement('img');
     img.className = 'pm-thumb' + (i === 0 ? ' active' : '');
@@ -352,8 +407,12 @@ function openProduct(key) {
     });
     pmThumbs.appendChild(img);
   });
+  if (pmThumbsStrip) pmThumbsStrip.style.display = p.thumbs.length ? '' : 'none';
 
   openOverlay(productModal);
+  /* Reset after opening: setting scrollLeft while the popup is hidden
+     does not stick, so the strip would reopen mid-scroll. */
+  requestAnimationFrame(() => { pmThumbs.scrollLeft = 0; updateThumbsNav(); });
 }
 
 /* ---------------- Combo popup ---------------- */
@@ -485,21 +544,33 @@ const I18N_EN = {
   'Cảm ơn bạn đã tin chọn chúng mình giữa vô vàn thương hiệu ngoài kia. Chúc bạn cùng gia đình và người thương có thật nhiều phút giây thư giãn bên các sản phẩm hương thơm tự nhiên từ An Nhiên nhé!': 'Thank you for choosing us among so many brands out there. We wish you, your family and your loved ones many relaxing moments with An Nhiên\u2019s natural scented products!',
   'Khám phá bộ sưu tập': 'Explore the collection',
   'Câu chuyện thương hiệu': 'Our brand story',
-  'Âm thanh đang tắt — chạm loa để nghe thử': 'Sound is off — tap the speaker to listen',
   'Bộ sưu tập nổi bật': 'Featured collection',
   'Nến thơm': 'Scented candles',
   'Nến gốm thủ công với các mùi hương Sứ, Sen, Nhài, Quế và Đinh Hương — thắp lên là thấy Cố Đô.': 'Handcrafted ceramic candles in Porcelain Flower, Lotus, Jasmine, Cinnamon and Clove — light one and the Old Capital is with you.',
-  'Thiết kế hộp & quà tặng': 'Gift box design',
-  'Những bộ quà chỉn chu với thiệp cảm ơn viết tay — thay bạn gửi lời yêu thương và tri ân.': 'Thoughtful gift sets with hand-written thank-you cards — sending your love and gratitude for you.',
+  'Máy phun sương tinh dầu ô tô': 'Car essential-oil diffuser',
+  'Máy phun sương nhỏ gọn đặt vừa khay cốc trên xe — hương tinh dầu lan nhẹ khắp khoang lái, cho mỗi chuyến đi thêm thư thái.': 'A compact diffuser that fits your car cup holder — gentle essential-oil mist through the cabin, for a calmer drive.',
   'Tinh dầu': 'Essential oils',
   'Tinh dầu thiên nhiên cho máy xông và không gian sống — thanh mát, ấm áp theo từng nốt hương.': 'Natural essential oils for diffusers and living spaces — fresh or warm, note by note.',
   'Xem thêm': 'View more',
   'Danh mục sản phẩm': 'Product categories',
-  'Ba dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.': 'Three handcrafted product lines — choose a scent and bring the whole Old Capital home.',
+  'Sáu dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.': 'Six handcrafted product lines — choose a scent and bring the whole Old Capital home.',
   'Gốm 275 gr, Thủy Tinh 240gr & Thủy Tinh 170gr, năm mùi hương để lựa chọn': 'Ceramic 275 g, Glass 240 g & Glass 170 g, in a range of scents to choose from',
   'Đinh Hương, Tràm, Tùng, Quế và Sả Chanh — chai 50ml | 20ml': 'Clove, Cajeput, Pine, Cinnamon and Lemongrass — 50 ml | 20 ml bottles',
   'Cao tràm': 'Cajeput balm',
   'Nấu cô đặc từ thảo dược, hũ 30g & 10g tiện mang theo': 'Concentrated from natural herbs — handy 30 g & 10 g jars to carry with you',
+  'Máy phun sương ô tô': 'Car diffuser',
+  'Đen, Vân gỗ sáng & Nâu đậm vân gỗ — dung tích 100ml, sạc USB Type-C': 'Black, Light wood grain & Dark brown wood grain — 100 ml tank, USB-C charging',
+  'từ 258.000đ': 'from 258,000 VND',
+  'từ 176.000đ': 'from 176,000 VND',
+  'từ 45.000đ': 'from 45,000 VND',
+  '286.000đ': '286,000 VND',
+  'Mua trên Shopee': 'Buy on Shopee',
+  'Máy xông tinh dầu': 'Essential-oil diffuser',
+  'Trụ trắng 300ml & Tulip 550ml — đèn 7 màu, điều khiển từ xa': 'White cylinder 300 ml & Tulip 550 ml — 7-colour light, remote control',
+  'từ 186.000đ': 'from 186,000 VND',
+  'Bộ dụng cụ cắt bấc': 'Candle wick care set',
+  'Móc tim nến & kéo cắt bấc — ngọn lửa ổn định, ít khói đen': 'Wick dipper & trimmer — a steady flame with less black smoke',
+  '210.000đ': '210,000 VND',
   'Xem chi tiết': 'View details',
   'Khám phá cách An Nhiên Cố Đô ra đời': 'Discover how An Nhiên Cố Đô began',
   'Câu chuyện An Nhiên': 'The An Nhiên story',
@@ -611,13 +682,13 @@ const PAGE_TITLES = {
   else document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.dataset.lang === 'vi'));
 })();
 
-/* ---------------- Dock: hide while the hero is on screen ---------------- */
+/* ---------------- Dock: slide down while the hero is on screen ---------------- */
 (function () {
   const dock = document.querySelector('.dock');
   const hero = document.getElementById('hero');
   if (!dock || !hero || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
-    entries.forEach(e => dock.classList.toggle('dock-hidden', e.isIntersecting));
+    entries.forEach(e => dock.classList.toggle('dock-shift', e.isIntersecting));
   }, { threshold: 0 });
   io.observe(hero);
 })();
