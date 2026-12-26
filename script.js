@@ -1,4 +1,4 @@
-
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 /* Footer copyright year — always shows the current year */
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
