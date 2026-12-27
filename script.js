@@ -1,4 +1,6 @@
+/* Chặn kéo thả ảnh (drag ghost) trên mọi trình duyệt */
 document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+
 /* Footer copyright year — always shows the current year */
 document.getElementById('copyrightYear').textContent = new Date().getFullYear();
 
@@ -335,6 +337,17 @@ function openProduct(key) {
     else src = (t && t.photo) || p.photo;
     pmPhoto.src = src;
   }
+  /* Ảnh preview nhỏ theo đúng dung tích đang chọn (thumb-photo-per-pill):
+     mỗi mùi có ảnh riêng cho từng dung tích trong t.photos. */
+  function thumbSrc(t) {
+    if (t.photos) return t.photos[curPill] || PLACEHOLDER;
+    return t.photo;
+  }
+  function refreshThumbs() {
+    pmThumbs.querySelectorAll('.pm-thumb').forEach((img, i) => {
+      if (p.thumbs[i]) img.src = thumbSrc(p.thumbs[i]);
+    });
+  }
   function applyPrice() {
     const price = p.prices ? p.prices[curPill] : p.price;
     const note = p.pillNotes ? p.pillNotes[curPill] : '';
@@ -384,6 +397,7 @@ function openProduct(key) {
       applyPhoto();
       applyPrice();
       applySpecs();
+      refreshThumbs();
     });
     pmPills.appendChild(b);
   });
@@ -394,7 +408,7 @@ function openProduct(key) {
   p.thumbs.forEach((t, i) => {
     const img = document.createElement('img');
     img.className = 'pm-thumb' + (i === 0 ? ' active' : '');
-    img.src = t.photo;
+    img.src = thumbSrc(t);
     img.alt = t.title;
     img.addEventListener('click', () => {
       curThumb = i;
