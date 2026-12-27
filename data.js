@@ -79,7 +79,7 @@ const PRODUCTS = {
         "photos": [
           "assets/images/popup-candle-su-gom.jpg",
           "assets/images/popup-candle-su-tt240.jpg",
-          ""
+          "assets/images/popup-candle-su-tt170.jpg"
         ]
       },
       {
@@ -99,7 +99,7 @@ const PRODUCTS = {
         "photos": [
           "assets/images/popup-candle-nhai-gom.jpg",
           "assets/images/popup-candle-nhai-tt240.jpg",
-          ""
+          "assets/images/popup-candle-nhai-tt170.jpg"
         ]
       },
       {
@@ -127,7 +127,7 @@ const PRODUCTS = {
         "title": "Nến thơm 8 mùi hương bản địa",
         "sub": "Cốc nến làm từ gốm và mùi hương Bưởi tự nhiên",
         "photos": [
-          "",
+          "assets/images/popup-candle-buoi-gom.jpg",
           "assets/images/popup-candle-buoi-tt240.jpg",
           "assets/images/popup-candle-buoi-tt170.jpg",
           "assets/images/popup-candle-buoi-tt275.jpg"
@@ -140,7 +140,7 @@ const PRODUCTS = {
         "photos": [
           "assets/images/popup-candle-sachanh-gom.jpg",
           "assets/images/popup-candle-sachanh-tt240.jpg",
-          ""
+          "assets/images/popup-candle-sa-chanh-tt170.jpg"
         ]
       },
       {
