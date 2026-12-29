@@ -569,7 +569,7 @@ const I18N_EN = {
   'Danh mục sản phẩm': 'Product categories',
   'Sáu dòng sản phẩm thủ công — chọn một mùi hương, mang cả Cố Đô về nhà.': 'Six handcrafted product lines — choose a scent and bring the whole Old Capital home.',
   'Gốm 275 gr, Thủy Tinh 240gr & Thủy Tinh 170gr, năm mùi hương để lựa chọn': 'Ceramic 275 g, Glass 240 g & Glass 170 g, in a range of scents to choose from',
-  'Đinh Hương, Tràm, Tùng, Quế và Sả Chanh — chai 50ml | 20ml': 'Clove, Cajeput, Pine, Cinnamon and Lemongrass — 50 ml | 20 ml bottles',
+  '8 mùi: Đinh Hương, Tràm, Tùng, Quế, Sả Chanh, Bưởi, Cam, Bạc Hà — chai 50ml | 20ml': '8 scents: clove, cajuput, pine, cinnamon, lemongrass, pomelo, orange, mint — 50 ml | 20 ml bottles',
   'Cao tràm': 'Cajeput balm',
   'Nấu cô đặc từ thảo dược, hũ 30g & 10g tiện mang theo': 'Concentrated from natural herbs — handy 30 g & 10 g jars to carry with you',
   'Máy phun sương ô tô': 'Car diffuser',

@@ -193,6 +193,21 @@ const PRODUCTS = {
         "photo": "assets/images/popup-oil-sachanh.jpg",
         "title": "Tinh dầu thơm Cố Đô",
         "sub": "Sả Chanh — tinh dầu tươi mát, sảng khoái."
+      },
+      {
+        "photo": "assets/images/popup-oil-buoi.jpg",
+        "title": "Tinh dầu thơm Cố Đô",
+        "sub": "Bưởi — tinh dầu hương bưởi thanh mát, nhẹ nhàng thư thái."
+      },
+      {
+        "photo": "assets/images/popup-oil-cam.jpg",
+        "title": "Tinh dầu thơm Cố Đô",
+        "sub": "Cam — tinh dầu hương cam ngọt dịu, ấm áp dễ chịu."
+      },
+      {
+        "photo": "assets/images/popup-oil-bacha.jpg",
+        "title": "Tinh dầu thơm Cố Đô",
+        "sub": "Bạc Hà — tinh dầu bạc hà mát lạnh, sảng khoái tỉnh táo."
       }
     ]
   },
