@@ -335,5 +335,31 @@ const COMBOS = {
         "body": "Hộp quà sang trọng, trang trí chỉn chu với hoa khô và phụ kiện mang dấu ấn Cố Đô — sẵn sàng để trao tặng ngay."
       }
     ]
+  },
+  /* COMBO 2 */
+  "combo2": {
+    "cardTitle": "Combo 2 — Nến gốm Bát Tràng",
+    "cardText": "Set nến gốm Bát Tràng bao gồm 2 nến đi kèm, cùng các quà tặng nhỏ — sẵn sàng để trao tặng.",
+    "photo": "assets/images/combo-2.jpg",
+    "alt": "Combo 2 — Nến gốm Bát Tràng",
+    /* Giá combo: price = giá bán, oldPrice = giá gốc gạch ngang, saleOff = nhãn giảm.
+       Combo nào chưa có giá thì bỏ trống 3 dòng này, web tự ẩn. */
+    "price": "1.143.000đ",
+    "oldPrice": "1.345.000đ",
+    "saleOff": "-15%",
+    "rows": [
+      {
+        "head": "Nên tặng vào dịp nào?",
+        "body": "Set nến gốm Bát Tràng được kể trên phù hợp với tất cả mọi người, không kể giới tính, tuổi tác thế nên combo này hoàn hảo trong mọi dịp lễ, sự kiện. Người tặng thể hiện sự yêu quý của mình và chú trọng đến sức khỏe của người nhận!"
+      },
+      {
+        "head": "Chi tiết combo",
+        "body": "Combo được đóng gói bằng túi xách tay. Bên trong bao gồm 2 mùi nến 275g khách tự kết hợp (mặc định là Sả Chanh và Sứ), 1 máy xông tinh dầu trong nhà, và 1 cốc nến 24g mùi Sả Chanh cùng lọ tinh dầu khuếch tán. Ngoài ra còn thiệp cảm ơn và bản hướng dẫn sử dụng."
+      },
+      {
+        "head": "Mua ở đâu?",
+        "body": "Bạn có thể qua địa chỉ Số 6, Ngách 2/20, Phường Hoàng Liệt, Thành phố Hà Nội, Việt Nam để lựa chọn trực tiếp. Hoặc đặt hàng qua Shopee và Zalo nơi chúng tôi tiếp nhận giải đáp ngay lập tức!"
+      }
+    ]
   }
 };

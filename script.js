@@ -254,6 +254,9 @@ document.getElementById('copyrightYear').textContent = new Date().getFullYear();
     art.className = 'combo-card';
     art.innerHTML = '<img src="' + c.photo + '" alt="' + c.alt + '">' +
       '<div class="combo-card-body"><h3>' + c.cardTitle + '</h3><p>' + c.cardText + '</p>' +
+      (c.price ? '<p class="combo-price">' + c.price +
+        (c.oldPrice ? ' <s>' + c.oldPrice + '</s>' : '') +
+        (c.saleOff ? ' <span class="sale-badge">' + c.saleOff + '</span>' : '') + '</p>' : '') +
       '<button class="btn btn-navy" data-open-modal="' + key + '">Xem chi tiết combo <span class="arr" aria-hidden="true">→</span></button></div>';
     grid.appendChild(art);
   });
@@ -436,8 +439,22 @@ const cmAccordions = document.getElementById('cmAccordions');
 function openCombo(key) {
   const c = COMBOS[key];
   if (!c) return;
+  /* Popup dựng mới mỗi lần mở nên phải tự dịch rows khi đang bật EN */
+  const tr = t => (document.documentElement.lang === 'en' && typeof I18N_EN !== 'undefined' && I18N_EN[t]) ? I18N_EN[t] : t;
   cmPhoto.src = c.photo;
-  cmPhoto.alt = c.alt;
+  cmPhoto.alt = tr(c.alt);
+  const buyWrap = document.getElementById('cmBuyWrap');
+  const priceEl = document.getElementById('cmPrice');
+  if (buyWrap && priceEl) {
+    if (c.price) {
+      priceEl.innerHTML = c.price +
+        (c.oldPrice ? ' <s>' + c.oldPrice + '</s>' : '') +
+        (c.saleOff ? ' <span class="sale-badge">' + c.saleOff + '</span>' : '');
+      buyWrap.hidden = false;
+    } else {
+      buyWrap.hidden = true;
+    }
+  }
   cmAccordions.innerHTML = '';
   c.rows.forEach((row, idx) => {
     const wrap = document.createElement('div');
@@ -445,11 +462,11 @@ function openCombo(key) {
     const head = document.createElement('button');
     head.className = 'accordion-head';
     head.innerHTML = '<span></span><span class="chev" aria-hidden="true"></span>';
-    head.querySelector('span').textContent = row.head;
+    head.querySelector('span').textContent = tr(row.head);
     const body = document.createElement('div');
     body.className = 'accordion-body';
     body.innerHTML = '<p></p>';
-    body.querySelector('p').textContent = row.body;
+    body.querySelector('p').textContent = tr(row.body);
     if (idx === 0) requestAnimationFrame(() => { body.style.maxHeight = body.scrollHeight + 'px'; });
     head.addEventListener('click', () => {
       const isOpen = wrap.classList.toggle('open');
@@ -608,6 +625,21 @@ const I18N_EN = {
   'Combo 1 — Hộp quà sang trọng': 'Combo 1 — Luxury gift box',
   'Cốc nến thơm kèm hộp diêm thủ công, thiệp cảm ơn viết tay và hộp quà trang trí chỉn chu — sẵn sàng để trao tặng.': 'A scented candle with a handcrafted matchbox, a hand-written thank-you card and a beautifully decorated gift box — ready to give.',
   'Xem chi tiết combo': 'View combo details',
+  /* Combo 1 — nội dung popup */
+  'Cốc nến & hộp diêm thủ công': 'Scented candle & handcrafted matchbox',
+  'Một cốc nến thơm cao cấp của An Nhiên Cố Đô (mùi hương tùy chọn) kèm hộp diêm thủ công, tiện dụng mỗi khi thắp nến.': 'A premium An Nhiên Cố Đô scented candle (your choice of fragrance) with a handcrafted matchbox, handy every time you light the candle.',
+  'Thiệp cảm ơn & hướng dẫn sử dụng': 'Thank-you card & care guide',
+  'Thiệp cảm ơn viết tay cùng tờ hướng dẫn sử dụng và bảo quản sản phẩm, giúp món quà thêm trọn vẹn và tinh tế.': 'A hand-written thank-you card with a guide to using and caring for the products, making the gift complete and refined.',
+  'Hộp & đồ trang trí': 'Gift box & decoration',
+  'Hộp quà sang trọng, trang trí chỉn chu với hoa khô và phụ kiện mang dấu ấn Cố Đô — sẵn sàng để trao tặng ngay.': 'An elegant gift box, carefully decorated with dried flowers and touches of the ancient capital — ready to give.',
+  /* Combo 2 — thẻ + nội dung popup */
+  'Combo 2 — Nến gốm Bát Tràng': 'Combo 2 — Bat Trang ceramic candles',
+  'Set nến gốm Bát Tràng bao gồm 2 nến đi kèm, cùng các quà tặng nhỏ — sẵn sàng để trao tặng.': 'A Bat Trang ceramic candle set with two candles and small accompanying gifts — ready to give.',
+  'Nên tặng vào dịp nào?': 'When should you give it?',
+  'Set nến gốm Bát Tràng được kể trên phù hợp với tất cả mọi người, không kể giới tính, tuổi tác thế nên combo này hoàn hảo trong mọi dịp lễ, sự kiện. Người tặng thể hiện sự yêu quý của mình và chú trọng đến sức khỏe của người nhận!': 'The Bat Trang ceramic candle set above suits everyone, regardless of gender or age, making this combo perfect for every holiday and occasion. It shows how much you care for the recipient and their well-being!',
+  'Combo được đóng gói bằng túi xách tay. Bên trong bao gồm 2 mùi nến 275g khách tự kết hợp (mặc định là Sả Chanh và Sứ), 1 máy xông tinh dầu trong nhà, và 1 cốc nến 24g mùi Sả Chanh cùng lọ tinh dầu khuếch tán. Ngoài ra còn thiệp cảm ơn và bản hướng dẫn sử dụng.': 'The combo comes in a carry bag. Inside are two 275 g candle scents of your own pairing (Lemongrass and Plumeria by default), one home essential-oil diffuser, a 24 g Lemongrass candle cup and a reed diffuser bottle. A thank-you card and care guide are included.',
+  'Mua ở đâu?': 'Where to buy?',
+  'Bạn có thể qua địa chỉ Số 6, Ngách 2/20, Phường Hoàng Liệt, Thành phố Hà Nội, Việt Nam để lựa chọn trực tiếp. Hoặc đặt hàng qua Shopee và Zalo nơi chúng tôi tiếp nhận giải đáp ngay lập tức!': 'Visit us at No. 6, Alley 2/20, Hoang Liet Ward, Hanoi, Vietnam to choose in person. Or order via Shopee and Zalo, where we reply right away!',
   'Cảm nhận': 'Testimonials',
   'Khách hàng nói gì về An Nhiên': 'What our customers say',
   'Những chia sẻ thật từ khách hàng trong buổi phỏng vấn thực địa của An Nhiên Cố Đô.': 'Real stories from customers at An Nhiên Cố Đô\u2019s on-site interviews.',

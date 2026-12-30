@@ -24,6 +24,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+/* Ảnh không kéo thả / ấn giữ được (chỉ chống kéo ghost + menu ấn giữ trên iOS,
+   không chặn chuột phải hay chụp màn hình) */
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
 a{text-decoration:none;color:inherit}
 ::selection{background:var(--gold);color:var(--brown)}
@@ -442,3 +444,12 @@ body.no-scroll{overflow:hidden}
 @media (max-width:760px){
   .dock.dock-shift{transform:none}
 }
+
+/* Giá combo (thẻ + popup) */
+.combo-price{font-size:21px;font-weight:800;color:#783a35;margin:10px 0 2px}
+.combo-price s,.cm-price s{font-size:.62em;font-weight:600;color:var(--muted)}
+.sale-badge{display:inline-block;background:#783a35;color:#f7f3ea;font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.cm-buywrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.cm-price{font-size:27px;font-weight:800;color:#783a35;line-height:1.2;margin:0}
+.cm-buywrap[hidden]{display:none}
+.combo-card-body .combo-price{flex:none}
